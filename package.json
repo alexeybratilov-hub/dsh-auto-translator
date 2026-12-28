@@ -1,0 +1,60 @@
+{
+  "name": "dsh-auto-translator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Автоматический переводчик плагинов DSH: переводит китайские строки интерфейса на русский через локальную Ollama (HY-MT1.5 основной, Qwen3.8 резерв) и хранит память переводов, переживающую обновления плагинов.",
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./lib/*": "./lib/*.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "src",
+    "scripts",
+    "tests",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "INSTALL.md"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/config.js && node --check lib/glossary.js && node --check lib/tm.js && node --check lib/seed.js && node --check lib/ollama.js && node --check lib/service.js && node --check scripts/translator.mjs && node --test tests/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeybratilov-hub/dsh-auto-translator.git"
+  },
+  "homepage": "https://github.com/alexeybratilov-hub/dsh-auto-translator#readme",
+  "bugs": {
+    "url": "https://github.com/alexeybratilov-hub/dsh-auto-translator/issues"
+  }
+}

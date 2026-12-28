@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Automatic translator",
+    "description": "Translates visible Chinese strings of DSH plugins into Russian through local Ollama: HY-MT1.5-1.8B as the primary engine and Qwen3.8-9B as the fallback. The translation memory lives in ~/.dsh/plugin-data/dsh-auto-translator and survives plugin updates and reinstalls: unchanged strings are served from memory without a model call, only new or changed strings are translated. Chat, user input, code and previews are never touched. Models are configurable in the plugin settings; no cloud services are used."
+  }
+}
